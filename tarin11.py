@@ -95,6 +95,48 @@ def plot_errors(pred_tensor, true_tensor, window_size, features, title, save_pat
     plt.close(fig)
 
 
+def plot_torque_speed(u_tensor, window_size, title, save_path):
+    """
+    绘制转速 n 与转矩 T 的连续时间序列（与温度连续图保持相同“拼接方式”和横坐标）。
+
+    Args:
+        u_tensor (tensor): seq_len * batch_size * 2
+            - u_tensor[..., 0] = motor_speed（已按 LoadData.py 归一化）
+            - u_tensor[..., 1] = torque（已按 LoadData.py 归一化）
+        window_size (int): 用于跳采样 batch 维度（与 predict_window 一致可避免窗口重叠）
+    """
+    total_batches = u_tensor.shape[1]
+    u_list = []
+    for i in range(0, total_batches, window_size):
+        u_list.append(u_tensor[:, i, :].cpu().numpy())
+
+    u_np = np.concatenate(u_list, axis=0)
+    time_axis = np.arange(u_np.shape[0]) * (4.0 / 3600.0)
+
+    speed_np = u_np[:, 0]
+    torque_np = u_np[:, 1]
+
+    fig, axs = plt.subplots(2, 1, figsize=(15, 8), dpi=100, sharex=True)
+    fig.suptitle(title, fontsize=18, fontweight='bold')
+
+    axs[0].plot(time_axis, speed_np, color='slateblue', linewidth=1.6)
+    axs[0].set_title('Motor Speed n (normalized)', fontsize=14)
+    axs[0].set_ylabel('n (norm.)', fontsize=12)
+    axs[0].grid(True, linestyle=':', alpha=0.7)
+
+    axs[1].plot(time_axis, torque_np, color='seagreen', linewidth=1.6)
+    axs[1].set_title('Torque T (normalized)', fontsize=14)
+    axs[1].set_xlabel('Time (Hours)', fontsize=12)
+    axs[1].set_ylabel('T (norm.)', fontsize=12)
+    axs[1].grid(True, linestyle=':', alpha=0.7)
+
+    plt.tight_layout()
+    plt.subplots_adjust(top=0.92)
+    plt.savefig(save_path, bbox_inches='tight', dpi=300)
+    print(f"Torque/Speed plot saved successfully to: {save_path}")
+    plt.close(fig)
+
+
 def plot_decoupling(true_tensor, state_trans_tensor, ctrl_input_tensor, window_size, features, save_path):
     """
     绘制隐藏状态与控制输入的解耦结果图 (复现原图风格)
@@ -166,6 +208,21 @@ def Train(arguments):
     train, valid, test = util.to_tensor(train).to(device), util.to_tensor(valid).to(device), \
         util.to_tensor(test).to(device)
     print("Dataset Shapes:", train.shape, valid.shape, test.shape)
+
+    # ------------------------------
+    # Control 维度自适应（重要！）
+    # data 的最后一维 = [control特征..., target温度...]
+    # 其中 target 维度由 --features 指定（默认 4 个温度节点）
+    # 因此 control_dim 可以从数据自动推断，避免特征工程增维后手动修改 --control。
+    # ------------------------------
+    inferred_control = int(train.shape[-1] - arguments.features)
+    if inferred_control <= 0:
+        raise ValueError(
+            f'无法从数据推断 control_dim：train.shape[-1]={train.shape[-1]}, features={arguments.features}'
+        )
+    if arguments.control != inferred_control:
+        print(f'[Info] control_dim 与数据不一致，已自动修正: {arguments.control} -> {inferred_control}')
+        arguments.control = inferred_control
 
     train_true = train[:, arguments.estimate_window:, arguments.control:].permute(1, 0, 2)
     valid_true = valid[:, arguments.estimate_window:, arguments.control:].permute(1, 0, 2)
@@ -296,6 +353,24 @@ def Train(arguments):
         plot_errors(test_pred, test_true, arguments.predict_window, arguments.features,
                      title=f'Estimation Error - TEST SET ({arguments.model.upper()} Model)',
                      save_path=f'./checkpoints/{arguments.model}_TEST_error_plot.png')
+
+        # ================= 控制输入可视化：转速 n / 转矩 T =================
+        # 注意：这里的索引顺序必须与 LoadData.py 中 input_cols 保持一致
+        # input_cols = ['ambient','coolant','u_d','u_q','motor_speed','torque','i_d','i_q','i_s','u_s','i_s_square']
+        speed_idx_in_control = 4
+        torque_idx_in_control = 5
+        if arguments.control > torque_idx_in_control:
+            train_u_nt = train[:, arguments.estimate_window:, [speed_idx_in_control, torque_idx_in_control]].permute(1, 0, 2)
+            test_u_nt = test[:, arguments.estimate_window:, [speed_idx_in_control, torque_idx_in_control]].permute(1, 0, 2)
+            print("Drawing and saving torque/speed plots...")
+            plot_torque_speed(train_u_nt, arguments.predict_window,
+                              title=f'Torque/Speed (u_t) - TRAIN SET ({arguments.model.upper()} Model)',
+                              save_path=f'./checkpoints/{arguments.model}_TRAIN_torque_speed.png')
+            plot_torque_speed(test_u_nt, arguments.predict_window,
+                              title=f'Torque/Speed (u_t) - TEST SET ({arguments.model.upper()} Model)',
+                              save_path=f'./checkpoints/{arguments.model}_TEST_torque_speed.png')
+        else:
+            print(f"[Warn] control_dim={arguments.control} 过小，无法绘制 motor_speed/torque（需要至少 6 维控制输入）")
                      
         # 【修改点 5】: 调用解耦绘图函数
         print("Drawing and saving decoupling plots...")
@@ -321,7 +396,7 @@ parser.add_argument('--batch', type=int, default=1024, help='Batch size for trai
 parser.add_argument('--epochs', type=int, default=5000, help='Max epoch for training process')
 parser.add_argument('--n_layers', type=int, default=3, help='Nums of layers for MLP')
 parser.add_argument('--model', type=str, default='perron', choices=['perron', 'linear'])
-parser.add_argument('--train', type=bool, default=True, help='Train or just load the checkpoint for testing')
+parser.add_argument('--train', type=bool, default=False, help='Train or just load the checkpoint for testing')
 parser.add_argument('--predict', type=bool, default=True, help='Whether to evaluate on the test set?')
 parser.add_argument('--lr', type=float, default=1e-3, help='Learning rate')
 parser.add_argument('--weight_decay', type=float, default=0.0, help='L2 weight decay for Adan (0=与原版一致)')

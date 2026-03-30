@@ -20,6 +20,21 @@ def Train(arguments):
         util.to_tensor(test).to(device)
     print(train.shape, valid.shape, test.shape)
 
+    # ------------------------------
+    # Control 维度自适应（重要！）
+    # data 的最后一维 = [control特征..., target温度...]
+    # 其中 target 维度由 --features 指定（本项目默认 4 个温度节点）
+    # 因此 control_dim 可以从数据自动推断，避免因特征工程增维而手动改 --control。
+    # ------------------------------
+    inferred_control = int(train.shape[-1] - arguments.features)
+    if inferred_control <= 0:
+        raise ValueError(
+            f'无法从数据推断 control_dim：train.shape[-1]={train.shape[-1]}, features={arguments.features}'
+        )
+    if arguments.control != inferred_control:
+        print(f'[Info] control_dim 与数据不一致，已自动修正: {arguments.control} -> {inferred_control}')
+        arguments.control = inferred_control
+
     valid_true = valid[:, arguments.estimate_window:, arguments.control:].permute(1, 0, 2)
     test_true = test[:, arguments.estimate_window:, arguments.control:].permute(1, 0, 2)
     train_loader = ld.loader(train, arguments.estimate_window, arguments.batch, arguments.control)
@@ -38,7 +53,8 @@ def Train(arguments):
         for epoch in range(arguments.epochs):
             for step, (oc, data, label) in enumerate(train_loader):
                 label = label.permute(1, 0, 2)
-                output, hidden_states = dynamic(data.permute(1, 0, 2), oc.permute(1, 0, 2))
+                # Dynamic.forward 返回: outputs, hidden_states, state_transition_out, control_input_out
+                output, hidden_states, _, _ = dynamic(data.permute(1, 0, 2), oc.permute(1, 0, 2))
                 r_loss = SMAE(label, output)
                 # Physics-informed loss
                 p_loss = SMAE(torch.abs(hidden_states[:-1, :, :]), torch.abs(hidden_states[1:, :, :]))
@@ -50,8 +66,8 @@ def Train(arguments):
             # Valid
             dynamic.eval()
             with torch.no_grad():
-                val_o, _ = dynamic(valid[:, 0:arguments.estimate_window, arguments.control:].permute(1, 0, 2),
-                                   valid[:, arguments.estimate_window:, 0:arguments.control].permute(1, 0, 2))
+                val_o, _, _, _ = dynamic(valid[:, 0:arguments.estimate_window, arguments.control:].permute(1, 0, 2),
+                                         valid[:, arguments.estimate_window:, 0:arguments.control].permute(1, 0, 2))
                 val_loss = SMAE(100 * val_o, 100 * valid_true)
                 valid_MSE = MSE(100 * val_o, 100 * valid_true)
             early_stop(val_loss, dynamic, optimizer)
@@ -71,8 +87,8 @@ def Train(arguments):
         dynamic.load_state_dict(torch.load(f'./checkpoints/{arguments.model}.pth'))
         dynamic.eval()
         with torch.no_grad():
-            test_pred, _ = dynamic(test[:, 0:arguments.estimate_window, arguments.control:].permute(1, 0, 2),
-                                   test[:, arguments.estimate_window:, 0:arguments.control].permute(1, 0, 2))
+            test_pred, _, _, _ = dynamic(test[:, 0:arguments.estimate_window, arguments.control:].permute(1, 0, 2),
+                                         test[:, arguments.estimate_window:, 0:arguments.control].permute(1, 0, 2))
             test_loss = MSE(100 * test_pred, 100 * test_true)
         print('Test Loss: %.5f' % test_loss)
 

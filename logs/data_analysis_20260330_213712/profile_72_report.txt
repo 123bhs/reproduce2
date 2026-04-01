@@ -1,0 +1,8 @@
+===== Profile 72 =====
+downsample_dt_sec: 4.0
+downsample_len: 1913 (total_hours≈2.124)
+
+[Focus] window 4.00~6.00h: (no data)
+
+Stop runs (|speed|<=1e-06, |torque|<=1e-06, len>=5 steps):
+  (none)

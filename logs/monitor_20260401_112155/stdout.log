@@ -1,0 +1,35 @@
+Dataset Shapes: torch.Size([30000, 144, 15]) torch.Size([4029, 144, 15]) torch.Size([6637, 144, 15])
+[Info] control_dim 与数据不一致，已自动修正: 10 -> 11
+Total parameters of perron is 15272
+
+========================================
+Test Loss (Average MSE): 5.41626
+Test MSE per feature:
+  - PM (Permanent Magnet): 10.31634
+  - SY (Stator Yoke):      3.02479
+  - ST (Stator Tooth):     3.50416
+  - SW (Stator Winding):   4.81975
+========================================
+
+========================================
+Train Loss (Average MSE): 3.70457
+Train MSE per feature:
+  - PM (Permanent Magnet): 7.03103
+  - SY (Stator Yoke):      1.79920
+  - ST (Stator Tooth):     2.39889
+  - SW (Stator Winding):   3.58916
+========================================
+
+Drawing and saving continuous temperature plots...
+Plot saved successfully to: ./checkpoints/perron_TRAIN_continuous_plot.png
+Plot saved successfully to: ./checkpoints/perron_TEST_continuous_plot.png
+Drawing and saving continuous error plots...
+Error plot saved successfully to: ./checkpoints/perron_TRAIN_error_plot.png
+Error plot saved successfully to: ./checkpoints/perron_TEST_error_plot.png
+Drawing and saving torque/speed plots...
+Torque/Speed plot saved successfully to: ./checkpoints/perron_TRAIN_torque_speed.png
+Torque/Speed plot saved successfully to: ./checkpoints/perron_TEST_torque_speed.png
+Drawing and saving decoupling plots...
+Decoupling plot saved to: ./checkpoints/perron_TEST_decoupling.png
+Decoupling plot saved to: ./checkpoints/perron_TRAIN_decoupling.png
+All plots have been saved successfully!

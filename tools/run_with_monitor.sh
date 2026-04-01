@@ -13,8 +13,20 @@ LOG_DIR="$LOG_ROOT/monitor_$TS"
 mkdir -p "$LOG_DIR"
 INTERVAL_SEC="${INTERVAL_SEC:-1}"
 
+# 默认选择可用的 Python（优先使用当前 conda 环境；否则尝试 dl-env；最后回退到 PATH 中的 python）
+PYTHON_BIN="${PYTHON_BIN:-}"
+if [[ -z "$PYTHON_BIN" ]]; then
+  if [[ -n "${CONDA_PREFIX:-}" && -x "${CONDA_PREFIX}/bin/python" ]]; then
+    PYTHON_BIN="${CONDA_PREFIX}/bin/python"
+  elif [[ -x "/home/bian/miniconda3/envs/dl-env/bin/python" ]]; then
+    PYTHON_BIN="/home/bian/miniconda3/envs/dl-env/bin/python"
+  else
+    PYTHON_BIN="$(command -v python || true)"
+  fi
+fi
+
 if [[ $# -eq 0 ]]; then
-  CMD=(python "$ROOT_DIR/tarin11.py")
+  CMD=("$PYTHON_BIN" "$ROOT_DIR/tarin11.py")
 else
   if [[ "${1:-}" == "--" ]]; then shift; fi
   CMD=("$@")
@@ -35,12 +47,12 @@ echo "[Monitor] cmd=$(cat "$LOG_DIR/cmd.txt")"
   echo "===== pwd ====="
   pwd
   echo "===== which python ====="
-  command -v python || true
+  echo "$PYTHON_BIN"
   echo "===== python -V ====="
-  python -V || true
+  "$PYTHON_BIN" -V || true
 } >"$LOG_DIR/env.txt" 2>&1 || true
 
-python - <<'PY' >"$LOG_DIR/torch_env.txt" 2>&1 || true
+"$PYTHON_BIN" - <<'PY' >"$LOG_DIR/torch_env.txt" 2>&1 || true
 try:
     import torch
     print("torch:", torch.__version__)

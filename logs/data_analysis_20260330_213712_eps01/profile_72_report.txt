@@ -1,0 +1,50 @@
+===== Profile 72 =====
+downsample_dt_sec: 4.0
+downsample_len: 1913 (total_hours≈2.124)
+
+[Focus] window 0.500~2.000h (Δt=1.500h)
+  - motor_speed: start=4129.64, end=1265.65, Δ=-2863.99, slope=-1909.32/h
+  - torque: start=70.2701, end=-43.9481, Δ=-114.218, slope=-76.1455/h
+  - pm: start=60.9216, end=60.3742, Δ=-0.547425, slope=-0.36495/h
+  - stator_tooth: start=81.134, end=83.6084, Δ=2.47442, slope=1.64961/h
+  - stator_winding: start=83.4079, end=90.884, Δ=7.47604, slope=4.98403/h
+  - stator_yoke: start=81.9704, end=78.6966, Δ=-3.27379, slope=-2.18252/h
+  - coolant: start=86.1766, end=75.887, Δ=-10.2897, slope=-6.85979/h
+  - ambient: start=24.4348, end=24.9822, Δ=0.547411, slope=0.364941/h
+
+Stop runs (|speed|<=0.01, |torque|<=0.01, len>=10 steps):
+  - idx[55:64]  time[0.061~0.071]h  dur≈0.011h  pm_slope≈-11.36/h  st_slope≈-311/h  
+  - idx[100:113]  time[0.111~0.126]h  dur≈0.016h  pm_slope≈-12.97/h  st_slope≈-225.9/h  
+  - idx[150:163]  time[0.167~0.181]h  dur≈0.016h  pm_slope≈-15.38/h  st_slope≈-248.8/h  
+  - idx[203:220]  time[0.226~0.244]h  dur≈0.020h  pm_slope≈-25.04/h  st_slope≈-248/h  
+  - idx[238:277]  time[0.264~0.308]h  dur≈0.044h  pm_slope≈-10.86/h  st_slope≈133.7/h  
+  - idx[321:354]  time[0.357~0.393]h  dur≈0.038h  pm_slope≈3.333/h  st_slope≈-1.03/h  
+  - idx[369:401]  time[0.410~0.446]h  dur≈0.037h  pm_slope≈4.303/h  st_slope≈-25.28/h  
+  - idx[417:445]  time[0.463~0.494]h  dur≈0.032h  pm_slope≈3.209/h  st_slope≈-44.67/h  
+  - idx[487:499]  time[0.541~0.554]h  dur≈0.014h  pm_slope≈-7.066/h  st_slope≈-130.7/h  OVERLAP_FOCUS
+  - idx[509:520]  time[0.566~0.578]h  dur≈0.013h  pm_slope≈-9.723/h  st_slope≈-99.92/h  OVERLAP_FOCUS
+  - idx[642:687]  time[0.713~0.763]h  dur≈0.051h  pm_slope≈-21.63/h  st_slope≈-208.5/h  OVERLAP_FOCUS
+  - idx[783:809]  time[0.870~0.899]h  dur≈0.030h  pm_slope≈-61.62/h  st_slope≈-451.2/h  OVERLAP_FOCUS
+  - idx[845:862]  time[0.939~0.958]h  dur≈0.020h  pm_slope≈-58.83/h  st_slope≈-357.3/h  OVERLAP_FOCUS
+  - idx[891:902]  time[0.990~1.002]h  dur≈0.013h  pm_slope≈-51.43/h  st_slope≈-301.3/h  OVERLAP_FOCUS
+  - idx[932:946]  time[1.036~1.051]h  dur≈0.017h  pm_slope≈-54.44/h  st_slope≈-260.6/h  OVERLAP_FOCUS
+  - idx[973:1019]  time[1.081~1.132]h  dur≈0.052h  pm_slope≈-45.99/h  st_slope≈-163.1/h  OVERLAP_FOCUS
+  - idx[1030:1069]  time[1.144~1.188]h  dur≈0.044h  pm_slope≈-46.83/h  st_slope≈-78.1/h  OVERLAP_FOCUS
+  - idx[1082:1100]  time[1.202~1.222]h  dur≈0.021h  pm_slope≈-36.67/h  st_slope≈-92.33/h  OVERLAP_FOCUS
+  - idx[1123:1132]  time[1.248~1.258]h  dur≈0.011h  pm_slope≈-41.22/h  st_slope≈-332.1/h  OVERLAP_FOCUS
+  - idx[1145:1164]  time[1.272~1.293]h  dur≈0.022h  pm_slope≈-45.35/h  st_slope≈-150.5/h  OVERLAP_FOCUS
+  - idx[1185:1200]  time[1.317~1.333]h  dur≈0.018h  pm_slope≈-41.04/h  st_slope≈-173.4/h  OVERLAP_FOCUS
+  - idx[1228:1258]  time[1.364~1.398]h  dur≈0.034h  pm_slope≈-32.46/h  st_slope≈-171/h  OVERLAP_FOCUS
+  - idx[1265:1282]  time[1.406~1.424]h  dur≈0.020h  pm_slope≈-37.63/h  st_slope≈-95.75/h  OVERLAP_FOCUS
+  - idx[1291:1300]  time[1.434~1.444]h  dur≈0.011h  pm_slope≈-43.59/h  st_slope≈-69.59/h  OVERLAP_FOCUS
+  - idx[1386:1396]  time[1.540~1.551]h  dur≈0.012h  pm_slope≈-35.17/h  st_slope≈-139.5/h  OVERLAP_FOCUS
+  - idx[1413:1430]  time[1.570~1.589]h  dur≈0.020h  pm_slope≈-25.11/h  st_slope≈-260.2/h  OVERLAP_FOCUS
+  - idx[1475:1489]  time[1.639~1.654]h  dur≈0.017h  pm_slope≈-23.15/h  st_slope≈-141.1/h  OVERLAP_FOCUS
+  - idx[1514:1526]  time[1.682~1.696]h  dur≈0.014h  pm_slope≈-30.65/h  st_slope≈-119.8/h  OVERLAP_FOCUS
+  - idx[1541:1550]  time[1.712~1.722]h  dur≈0.011h  pm_slope≈-34.25/h  st_slope≈-176.8/h  OVERLAP_FOCUS
+  - idx[1567:1582]  time[1.741~1.758]h  dur≈0.018h  pm_slope≈-32.28/h  st_slope≈-162.7/h  OVERLAP_FOCUS
+  - idx[1609:1622]  time[1.788~1.802]h  dur≈0.016h  pm_slope≈-24.55/h  st_slope≈-340.9/h  OVERLAP_FOCUS
+  - idx[1637:1649]  time[1.819~1.832]h  dur≈0.014h  pm_slope≈-26.91/h  st_slope≈-52.03/h  OVERLAP_FOCUS
+  - idx[1670:1687]  time[1.856~1.874]h  dur≈0.020h  pm_slope≈-14.16/h  st_slope≈152/h  OVERLAP_FOCUS
+  - idx[1716:1730]  time[1.907~1.922]h  dur≈0.017h  pm_slope≈-5.236/h  st_slope≈132.9/h  OVERLAP_FOCUS
+  - idx[1878:1912]  time[2.087~2.124]h  dur≈0.039h  pm_slope≈-27.41/h  st_slope≈-241.4/h  

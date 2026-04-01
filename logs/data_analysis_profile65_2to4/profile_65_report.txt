@@ -1,0 +1,16 @@
+===== Profile 65 =====
+downsample_dt_sec: 4.0
+downsample_len: 5012 (total_hours≈5.568)
+
+[Focus] window 2.000~4.000h (Δt=2.000h)
+  - motor_speed: start=808.744, end=1283.99, Δ=475.248, slope=237.624/h
+  - torque: start=-1.17636, end=-21.2858, Δ=-20.1094, slope=-10.0547/h
+  - pm: start=80.066, end=39.37, Δ=-40.696, slope=-20.348/h
+  - stator_tooth: start=77.317, end=27.8908, Δ=-49.4262, slope=-24.7131/h
+  - stator_winding: start=82.8064, end=29.3692, Δ=-53.4372, slope=-26.7186/h
+  - stator_yoke: start=69.1602, end=26.4418, Δ=-42.7184, slope=-21.3592/h
+  - coolant: start=56.1106, end=26.1455, Δ=-29.9651, slope=-14.9825/h
+  - ambient: start=26.3843, end=26.3845, Δ=0.000247448, slope=0.000123724/h
+
+Stop runs (|speed|<=0.01, |torque|<=0.01, len>=150 steps):
+  - idx[1805:3598]  time[2.006~3.998]h  dur≈1.993h  pm_slope≈-20.23/h  st_slope≈-23.84/h  OVERLAP_FOCUS

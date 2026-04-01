@@ -55,7 +55,7 @@ class ConvNet(nn.Module):
 
 class Dynamic(nn.Module):
     def __init__(self, input_size, seq_len, hidden_size, output_size, nlayers, model='linear',
-                 perron_lambda_min=0.1, perron_lambda_max=0.999):
+                 perron_lambda_min=0.1, perron_lambda_max=0.9999):
         """
         Args:
             input_size (int): Dimensions of control inputs for dynamical systems

@@ -1,0 +1,23 @@
+	Command being timed: "/home/bian/miniconda3/envs/dl-env/bin/python tarin11.py"
+	User time (seconds): 6017.28
+	System time (seconds): 8.26
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:40:23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3993156
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 642
+	Minor (reclaiming a frame) page faults: 602179
+	Voluntary context switches: 528190
+	Involuntary context switches: 48862
+	Swaps: 0
+	File system inputs: 221360
+	File system outputs: 59320
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

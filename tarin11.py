@@ -396,7 +396,7 @@ parser.add_argument('--batch', type=int, default=1024, help='Batch size for trai
 parser.add_argument('--epochs', type=int, default=5000, help='Max epoch for training process')
 parser.add_argument('--n_layers', type=int, default=3, help='Nums of layers for MLP')
 parser.add_argument('--model', type=str, default='perron', choices=['perron', 'linear'])
-parser.add_argument('--train', type=bool, default=False, help='Train or just load the checkpoint for testing')
+parser.add_argument('--train', type=bool, default=True, help='Train or just load the checkpoint for testing')
 parser.add_argument('--predict', type=bool, default=True, help='Whether to evaluate on the test set?')
 parser.add_argument('--lr', type=float, default=1e-3, help='Learning rate')
 parser.add_argument('--weight_decay', type=float, default=0.0, help='L2 weight decay for Adan (0=与原版一致)')
@@ -406,7 +406,7 @@ parser.add_argument('--patience', type=int, default=100, help='Early stopping pa
 parser.add_argument('--save_by_mse', type=bool, default=False, help='False=按验证Smooth L1保存最佳(与原版一致)，True=按验证MSE')
 parser.add_argument('--num_workers', type=int, default=0, help='DataLoader num_workers (0 for Windows stability)')
 parser.add_argument('--perron_lambda_min', type=float, default=0.1, help='Perron state matrix min eigenvalue')
-parser.add_argument('--perron_lambda_max', type=float, default=0.999, help='Perron state matrix max eigenvalue')
+parser.add_argument('--perron_lambda_max', type=float, default=0.9999, help='Perron state matrix max eigenvalue')
 
 if __name__ == '__main__':
     args = parser.parse_args()

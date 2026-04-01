@@ -1,0 +1,14 @@
+2026-04-01 11:21:56
+   9407    9405       00:00  0.0  0.0  1916  13276 bash tools/run_with_monitor.sh -- /home/bian/miniconda3/envs/dl-env/bin/python tarin11.py
+2026-04-01 11:21:58
+   9407    9405       00:02  0.0  0.0  1916  13276 bash tools/run_with_monitor.sh -- /home/bian/miniconda3/envs/dl-env/bin/python tarin11.py
+2026-04-01 11:22:00
+   9407    9405       00:05  0.0  0.0  1916  13276 bash tools/run_with_monitor.sh -- /home/bian/miniconda3/envs/dl-env/bin/python tarin11.py
+2026-04-01 11:22:02
+   9407    9405       00:07  0.0  0.0  1916  13276 bash tools/run_with_monitor.sh -- /home/bian/miniconda3/envs/dl-env/bin/python tarin11.py
+2026-04-01 11:22:04
+   9407    9405       00:09  0.0  0.0  1916  13276 bash tools/run_with_monitor.sh -- /home/bian/miniconda3/envs/dl-env/bin/python tarin11.py
+2026-04-01 11:22:06
+   9407    9405       00:11  0.0  0.0  1916  13276 bash tools/run_with_monitor.sh -- /home/bian/miniconda3/envs/dl-env/bin/python tarin11.py
+2026-04-01 11:22:08
+   9407    9405       00:13  0.0  0.0  1916  13276 bash tools/run_with_monitor.sh -- /home/bian/miniconda3/envs/dl-env/bin/python tarin11.py

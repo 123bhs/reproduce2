@@ -1,0 +1,1 @@
+/home/bian/miniconda3/envs/dl-env/bin/python tarin11.py 

@@ -80,7 +80,7 @@ class Dynamic(nn.Module):
             )
         else:
             self.fx = nn.Linear(hidden_size, hidden_size, bias=False)
-    def forward(self, x0, u):
+    def forward(self, x0, u): #this time i need to decouple the state transition and control input contributions 
         """
         Execute the following block-box formula:
 
